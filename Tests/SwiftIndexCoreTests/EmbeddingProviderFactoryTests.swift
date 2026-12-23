@@ -73,7 +73,7 @@ struct EmbeddingProviderFactoryTests {
     }
 
     @Test("API providers without a key throw rather than silently degrading")
-    func missingAPIKeysThrow() throws {
+    func missingAPIKeysThrow() {
         for provider in ["openai", "voyage", "gemini"] {
             #expect(throws: (any Error).self, "\(provider) should require a key") {
                 try EmbeddingProviderFactory.make(
@@ -96,7 +96,7 @@ struct EmbeddingProviderFactoryTests {
     }
 
     @Test("Unknown provider throws instead of silently substituting a default")
-    func unknownProviderThrows() throws {
+    func unknownProviderThrows() {
         // A typo used to produce an index built with a different provider entirely.
         #expect(throws: (any Error).self) {
             try EmbeddingProviderFactory.make(

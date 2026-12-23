@@ -1,6 +1,10 @@
 // MARK: - SwiftIndexMCP
 
 import Foundation
+
+// Protocol types
+@_exported import struct Foundation.Date
+@_exported import struct Foundation.URL
 import SwiftIndexCore
 
 // SwiftIndex MCP Server
@@ -84,9 +88,3 @@ import SwiftIndexCore
 //   }
 // }
 // ```
-
-// MARK: - Re-exports
-
-// Protocol types
-@_exported import struct Foundation.Date
-@_exported import struct Foundation.URL

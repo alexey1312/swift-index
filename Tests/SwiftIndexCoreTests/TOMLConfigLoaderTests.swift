@@ -24,7 +24,7 @@ struct TOMLConfigLoaderTests {
     // MARK: - File Not Found Tests
 
     @Test("Throws fileNotFound for missing file")
-    func testFileNotFound() throws {
+    func testFileNotFound() {
         let loader = TOMLConfigLoader(filePath: "/nonexistent/path/.swiftindex.toml")
 
         #expect(throws: ConfigError.fileNotFound("/nonexistent/path/.swiftindex.toml")) {
@@ -680,7 +680,7 @@ struct TOMLConfigLoaderTests {
     // MARK: - Initialization Requirement Tests
 
     @Test("loadLayered with requireInitialization throws when no config exists")
-    func loadLayeredRequiresInitThrowsWhenMissing() throws {
+    func loadLayeredRequiresInitThrowsWhenMissing() {
         let nonExistentDir = "/nonexistent/path/\(UUID().uuidString)"
 
         #expect(throws: ConfigError.notInitialized) {

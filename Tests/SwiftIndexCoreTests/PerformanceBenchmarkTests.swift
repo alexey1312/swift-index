@@ -135,7 +135,7 @@ struct PerformanceBenchmarkTests {
 }
 
 /// Helper to define benchmark tag
+@available(macOS 13.0, *)
 private extension Tag {
-    @available(macOS 13.0, *)
     @Tag static var benchmark: Tag
 }

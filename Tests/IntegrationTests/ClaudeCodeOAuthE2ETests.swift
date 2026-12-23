@@ -76,7 +76,7 @@ struct ClaudeCodeOAuthE2ETests {
     }
 
     @Test("OAuth flow: Invalid token format rejected")
-    func invalidTokenFormatRejected() throws {
+    func invalidTokenFormatRejected() {
         // Given: Invalid token format
         let invalidToken = "not-a-valid-oauth-token"
 
@@ -196,7 +196,7 @@ struct ClaudeCodeOAuthE2ETests {
     }
 
     @Test("Token parsing: No token in output")
-    func parseTokenNoToken() throws {
+    func parseTokenNoToken() {
         let output = """
         Error: Authentication failed
         Please try again

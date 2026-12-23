@@ -123,7 +123,7 @@ struct MLXEmbeddingProviderTests {
     }
 
     @Test("Empty text throws invalidInput error")
-    func emptyTextThrows() async throws {
+    func emptyTextThrows() async {
         let provider = MLXEmbeddingProvider()
 
         await #expect(throws: ProviderError.self) {
@@ -140,7 +140,7 @@ struct MLXEmbeddingProviderTests {
     }
 
     @Test("Batch with empty text throws invalidInput error")
-    func batchWithEmptyTextThrows() async throws {
+    func batchWithEmptyTextThrows() async {
         let provider = MLXEmbeddingProvider()
 
         await #expect(throws: ProviderError.self) {
@@ -208,7 +208,7 @@ struct SwiftEmbeddingsProviderTests {
     }
 
     @Test("Empty text throws invalidInput error")
-    func testEmptyTextThrows() async throws {
+    func testEmptyTextThrows() async {
         let provider = SwiftEmbeddingsProvider()
 
         await #expect(throws: ProviderError.self) {
@@ -308,7 +308,7 @@ struct EmbeddingProviderChainTests {
     }
 
     @Test("Chain throws allProvidersFailed when all fail")
-    func chainThrowsWhenAllFail() async throws {
+    func chainThrowsWhenAllFail() async {
         let firstProvider = MockEmbeddingProvider(
             id: "first",
             available: true,

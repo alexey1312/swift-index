@@ -217,10 +217,8 @@ public actor GraphQueryEngine {
 
             var nextFrontier: [String] = []
             for edge in edges {
-                guard let neighbourID = incoming ? edge.sourceID as String? : edge.targetID else {
-                    continue
-                }
-                guard !visited.contains(neighbourID) else { continue }
+                guard let neighbourID = incoming ? edge.sourceID as String? : edge.targetID,
+                      !visited.contains(neighbourID) else { continue }
 
                 if visited.count >= maxNodes {
                     truncated = true

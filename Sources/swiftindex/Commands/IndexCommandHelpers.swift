@@ -74,8 +74,8 @@ extension FileIndexer {
         fileHash: String,
         context: IndexingContext
     ) async throws {
-        guard let graphBuilder = context.graphBuilder, path.hasSuffix(".swift") else { return }
-        guard await graphBuilder.needsBackfill(path: path) else { return }
+        guard let graphBuilder = context.graphBuilder, path.hasSuffix(".swift"),
+              await graphBuilder.needsBackfill(path: path) else { return }
 
         try await recordGraphFacts(
             path: path,

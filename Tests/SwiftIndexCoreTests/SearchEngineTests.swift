@@ -299,7 +299,7 @@ struct RRFFusionTests {
         let indexA = fused.firstIndex { $0.id == "a" }
         let indexB = fused.firstIndex { $0.id == "b" }
         #expect(indexA != nil && indexB != nil)
-        #expect(try #require(indexB) < indexA!) // Lower index = higher rank
+        #expect(try #require(indexB) < #require(indexA)) // Lower index = higher rank
     }
 
     @Test("Fuse with weights")
@@ -321,7 +321,7 @@ struct RRFFusionTests {
         let itemB = fused.first { $0.id == "b" }
 
         #expect(itemA != nil && itemB != nil)
-        #expect(try #require(itemB?.score) > itemA!.score) // "b" should have higher score
+        #expect(try #require(itemB?.score) > #require(itemA?.score)) // "b" should have higher score
     }
 
     @Test("Empty list handling")

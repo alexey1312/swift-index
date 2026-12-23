@@ -99,12 +99,11 @@ struct InstallGeminiCommand: ParsableCommand {
         let fileManager = FileManager.default
         var existingConfig: [String: Any] = [:]
 
-        if fileManager.fileExists(atPath: configPath) {
-            if let data = fileManager.contents(atPath: configPath),
-               let json = try? JSONCodec.deserialize(data) as? [String: Any]
-            {
-                existingConfig = json
-            }
+        if fileManager.fileExists(atPath: configPath),
+           let data = fileManager.contents(atPath: configPath),
+           let json = try? JSONCodec.deserialize(data) as? [String: Any]
+        {
+            existingConfig = json
         }
 
         var mcpServers = existingConfig["mcpServers"] as? [String: Any] ?? [:]
