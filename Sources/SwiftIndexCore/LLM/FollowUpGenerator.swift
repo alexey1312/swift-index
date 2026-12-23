@@ -125,8 +125,7 @@ public actor FollowUpGenerator {
             var trimmed = line.trimmingCharacters(in: .whitespaces)
 
             // Skip empty lines and labels
-            guard !trimmed.isEmpty else { continue }
-            guard !trimmed.uppercased().hasPrefix("SUGGESTIONS:") else { continue }
+            guard !trimmed.isEmpty, !trimmed.uppercased().hasPrefix("SUGGESTIONS:") else { continue }
 
             // Remove list markers
             if trimmed.hasPrefix("-") || trimmed.hasPrefix("•") ||

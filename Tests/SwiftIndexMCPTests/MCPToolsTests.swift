@@ -366,11 +366,11 @@ struct MCPToolsTests {
             )
 
             #expect(statusResult.isError != true)
-            if case let .text(statusContent) = statusResult.content.first {
-                // Should return the custom poll interval as retry_after_ms
-                if let retryAfter = extractRetryAfterMs(from: statusContent.text) {
-                    #expect(retryAfter == customInterval)
-                }
+            if case let .text(statusContent) = statusResult.content.first,
+               // Should return the custom poll interval as retry_after_ms
+               let retryAfter = extractRetryAfterMs(from: statusContent.text)
+            {
+                #expect(retryAfter == customInterval)
             }
         }
 
@@ -388,12 +388,12 @@ struct MCPToolsTests {
             )
 
             #expect(statusResult.isError != true)
-            if case let .text(statusContent) = statusResult.content.first {
-                if let retryAfter = extractRetryAfterMs(from: statusContent.text) {
-                    // createTask substitutes the default, so the tool's own fallback
-                    // is unreachable; both now name the same constant.
-                    #expect(retryAfter == MCPTask.defaultPollIntervalMs)
-                }
+            if case let .text(statusContent) = statusResult.content.first,
+               let retryAfter = extractRetryAfterMs(from: statusContent.text)
+            {
+                // createTask substitutes the default, so the tool's own fallback
+                // is unreachable; both now name the same constant.
+                #expect(retryAfter == MCPTask.defaultPollIntervalMs)
             }
         }
     }

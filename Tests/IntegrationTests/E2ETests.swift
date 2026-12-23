@@ -893,7 +893,7 @@ struct LLMSearchEnhancementE2ETests {
     }
 
     @Test("LLM provider chain throws when all providers fail")
-    func llmProviderChainAllFail() async throws {
+    func llmProviderChainAllFail() async {
         let chain = LLMProviderChain(providers: [
             UnavailableLLMProvider(),
             UnavailableLLMProvider(),

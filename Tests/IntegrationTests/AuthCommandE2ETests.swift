@@ -26,7 +26,7 @@ struct AuthCommandE2ETests {
     // MARK: - Auth Status Tests
 
     @Test("auth status: No token found")
-    func authStatusNoToken() throws {
+    func authStatusNoToken() {
         defer { cleanup() }
 
         // Given: No token in Keychain
@@ -100,7 +100,7 @@ struct AuthCommandE2ETests {
     }
 
     @Test("auth login: Manual mode with invalid token format")
-    func authLoginManualModeInvalid() throws {
+    func authLoginManualModeInvalid() {
         // Given: Invalid token format
         let invalidToken = "invalid-token-format"
 
@@ -148,7 +148,7 @@ struct AuthCommandE2ETests {
     }
 
     @Test("auth logout: Handles no token gracefully")
-    func authLogoutNoToken() throws {
+    func authLogoutNoToken() {
         defer { cleanup() }
 
         // Given: No token in Keychain

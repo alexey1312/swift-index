@@ -108,8 +108,10 @@ public enum GraphTOONFormatter {
         }
 
         lines.append("")
-        lines.append("Impact: \(result.fileCount) files, \(result.moduleCount) modules, "
-            + "\(result.publicAPICount) public symbols")
+        lines.append(
+            "Impact: \(result.fileCount) files, \(result.moduleCount) modules, "
+                + "\(result.publicAPICount) public symbols"
+        )
 
         if result.unresolvedCount > 0 {
             lines.append("Unresolved frontier: \(result.unresolvedCount) edge(s) — traversal is incomplete")

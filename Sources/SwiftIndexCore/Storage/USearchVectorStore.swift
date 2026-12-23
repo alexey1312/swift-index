@@ -272,12 +272,11 @@ public actor USearchVectorStore: VectorStore {
         result.reserveCapacity(ids.count)
 
         for id in ids {
-            if let key = idToKey[id] {
-                if let vectors: [[Float]] = try index.get(key: key, count: 1),
-                   let vector = vectors.first
-                {
-                    result[id] = vector
-                }
+            if let key = idToKey[id],
+               let vectors: [[Float]] = try index.get(key: key, count: 1),
+               let vector = vectors.first
+            {
+                result[id] = vector
             }
         }
 

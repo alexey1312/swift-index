@@ -177,7 +177,7 @@ struct FileCollectorTests {
     // MARK: - Invalid roots
 
     @Test("A missing directory is reported rather than returning no files")
-    func missingDirectoryThrows() throws {
+    func missingDirectoryThrows() {
         // enumerator(at:) succeeds for a nonexistent path and yields nothing, so
         // without an explicit check this silently reported an empty project.
         let missing = URL(fileURLWithPath: NSTemporaryDirectory())

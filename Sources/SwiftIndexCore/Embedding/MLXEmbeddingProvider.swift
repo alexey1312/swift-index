@@ -139,9 +139,9 @@ public final class MLXEmbeddingProvider: EmbeddingProvider, @unchecked Sendable 
         #if arch(arm64) && os(macOS) && canImport(MLX) && canImport(MLXEmbedders)
             // No model load, so no download: just check the model is already cached
             // and that MLX has a Metal library to run with.
-            return MLXRuntime.isMetalLibraryAvailable && HubModelManager.isRepoCached(modelId)
+            MLXRuntime.isMetalLibraryAvailable && HubModelManager.isRepoCached(modelId)
         #else
-            return false
+            false
         #endif
     }
 
