@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
+ignores:
+  - rule: superfluous-actions
+    uses: softprops/action-gh-release
+    file: .github/workflows/release.yml
+    reason: the action publishes a tested release flow, and a change to gh needs its own test release

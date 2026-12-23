@@ -13,6 +13,15 @@
 #   ./bin/mise run test   # Run tests
 # =============================================================================
 
+min_version = "2026.12.15"
+
+# Shared tool lists: https://github.com/alexey1312/mise-shared
+# An entry in [tools] replaces the shared entry. mise.lock holds the exact versions.
+include = [
+  "git::https://github.com/alexey1312/mise-shared.git//base.toml?ref=5774cef181cfe02d579358c39d66f554ad65f3d5",  # v1.0.0
+  "git::https://github.com/alexey1312/mise-shared.git//swift.toml?ref=5774cef181cfe02d579358c39d66f554ad65f3d5", # v1.0.0
+]
+
 [settings]
 lockfile = true
 experimental = true
@@ -31,22 +40,10 @@ run = "git config core.hooksPath .githooks 2>/dev/null || true"
 # Tools
 # =============================================================================
 
+# hk, pkl, dprint, arbitre, swiftformat, swiftlint and xcsift come from the shared lists.
+
 [tools]
-# --- Swift Development ---
-swift = "6.4.0"        # Swift compiler and toolchain
-xcsift = "1.5.0"       # A Swift parses output
-swiftformat = "0.63.0" # Swift code formatting
-swiftlint = "0.65.1"   # Swift linting
-
-# --- Documentation & Formatting ---
-dprint = "0.57.4" # MD/JSON/YAML formatting (Rust, fast)
-
-# --- Git & CI ---
-hk = "2.0.1"          # Git hooks manager
-actionlint = "1.7.12" # GitHub Actions linting
-
-# --- Configuration ---
-pkl = "0.32.1" # Configuration language (for hk.pkl)
+swift = "6.4.0" # Swift compiler and toolchain
 
 # =============================================================================
 # Tasks
@@ -87,10 +84,10 @@ swift test --build-system native --filter {{arg(name='filter')}} 2>&1 | xcsift
 """
 
 [tasks.lint]
-description = "Run SwiftLint and actionlint"
+description = "Run SwiftLint and arbitre"
 run = """
 swiftlint lint --strict Sources Tests
-actionlint
+arbitre
 """
 
 [tasks."lint:fix"]
@@ -136,10 +133,8 @@ echo "✓ Git hooks configured: $(git config core.hooksPath)"
 
 [tasks.pre-commit]
 description = "Run all pre-commit checks"
-run = """
-set -o pipefail
-hk check --all 2>&1 | grep -E '^(✔|✗|hk )'
-"""
+# hk 2 prints nothing when all steps pass, so do not filter its output.
+run = "hk check --all"
 
 [tasks.clean]
 description = "Clean build artifacts"
